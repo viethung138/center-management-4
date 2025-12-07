@@ -22,6 +22,9 @@ public class Chapter {
     @Column(nullable = false, length = 255)
     private String title; // tên chương
 
+    @Column(length = 1000)
+    private String description; // mô tả chương
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "course_id")
     private Course course;

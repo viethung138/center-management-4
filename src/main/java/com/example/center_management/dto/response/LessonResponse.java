@@ -1,5 +1,6 @@
 package com.example.center_management.dto.response;
 
+import com.example.center_management.domain.entity.Lesson;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,4 +13,16 @@ public class LessonResponse {
     private String title;
     private String type;
     private String urlVid;
+
+    /**
+     * Chuyển từ entity Lesson sang LessonResponse DTO
+     */
+    public static LessonResponse fromEntity(Lesson lesson) {
+        return LessonResponse.builder()
+                .id(lesson.getId())
+                .title(lesson.getTitle())
+                .type(lesson.getType())
+                .urlVid(lesson.getUrlVid())
+                .build();
+    }
 }
